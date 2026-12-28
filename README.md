@@ -1,23 +1,23 @@
-# JiggaScout — 0.0.1 Lab Beta 3
+# JiggaScout — 0.0.1 Lab Beta 4
 
 Offline-first, adaptable FIRST Robotics Competition scouting by **Yale Jiggawattz, Team 6344**. Based on the native Android work in JiggaGrid and ultimately [PitBeacon](https://github.com/NateRodAlv/PitBeacon) by Nathan Rodriguez-Alvarado and contributors. **Independent of JiggaGrid**: separate data, APK, package, service UUID, and devices. No accounts, venue Wi-Fi, internet, cloud server or Google Play required.
 
-## Beta 3: portable scouting engine
+## Beta 4: coordinated six-tablet scouting
 
-- **Lab versus production:** this pre-release installs as **JiggaScout Lab BETA**, package org.team6344.jiggascout.lab, with an obvious LAB badge. A future stable build uses org.team6344.jiggascout and a different Bluetooth service. Earlier Beta 2 installed in the original package and cannot sync with Beta 3. All test tablets must use Beta 3; old data stays untouched. No production release has been promoted yet.
+- **Lab versus production:** this pre-release installs as **JiggaScout Lab BETA**, package org.team6344.jiggascout.lab, with an obvious LAB badge. A future stable build uses org.team6344.jiggascout and a different Bluetooth service. Earlier Beta 2 installed in the original package and cannot sync with Beta 4. Update all Beta 3 Lab tablets together; existing records remain readable, but old observations are not counted as confirmed submissions. All test tablets must use Beta 4; old data stays untouched. No production release has been promoted yet.
 - **Persistent Bluetooth:** one Central Junction and up to five approved Scout Tablets. Each maintains an authenticated paired RFCOMM connection while foregrounded; saved changes wake the connection, Junction broadcasts new revisions, seven-second heartbeat and one-minute full reconciliation. Fair serialized Junction merges, retry after 2–60 seconds and manual conflict review; no repeated socket reconnect for normal idle checks.
 - **Junction app clock:** timestamps can follow the lead's clock while Android system clocks stay untouched. Stale samples display holdover. Set matching time zones before events.
-- **More usable tablet UI:** smaller branded header, compact native Sync / Sync Settings / More toolbar, 48/56/64 touch targets, numeric team entry, local orange/green observation state. Green means *saved locally*, not proof of remote receipt. Unrelated remote saves do not remount the active scouting page.
+- **More usable tablet UI:** smaller branded header, compact native Sync / Sync Settings / More toolbar, 48/56/64 touch targets, numeric team entry, match-wide border: neutral before first entry/manual start, orange until all six complete reports are durably saved at the Junction, green only for the current confirmed revisions. Unrelated remote saves do not remount the active scouting page.
 - **Modular form engine:** fields are editable data: count, yes/no, choice and text across Auto, Teleop, Endgame and General. Load generic, 2025 REEFSCAPE or 2026 REBUILT practice templates, customize the schema, save for this event, and distribute it over sync. Export/import a standalone game form JSON for future seasons. Observations carry their original form/version and answers; changing the event form never rewrites old observations. No invented 2027 scoring.
-- **Offline schedule import:** read CSV/JSON and already downloaded TBA-style match JSON with both ordered station arrays. One import on Junction; matching existing lineups stay unchanged, duplicate/conflicting labels and more than 250 lineups are rejected atomically. The match selector offers imported labels and Next match follows the loaded schedule.
+- **Offline schedule import:** read CSV/JSON and already downloaded TBA-style match JSON with both ordered station arrays. One import on Junction; matching existing lineups stay unchanged, duplicate/conflicting labels and more than 250 lineups are rejected atomically. The Junction activates the first schedule match and advances only after all six reports are confirmed; scouts automatically receive the next team number by station.
 - **Compact records:** reusable form schemas are stored/transmitted once with answer lists, preserving original history and complete backup/CSV. Tested with 1,500 observations (250 six-robot matches) using a forty-field form. Wire budget 1.5 MB per full snapshot; excessively large datasets stay local and can be exported. This is not a claim of physical throughput.
 
 ## Workflow
 
 1. On the lead's tablet, pair/approve up to five other tablets, configure and start Central Junction. Others choose Scout Tablet, remember Junction and enable Auto only if event rules permit.
-2. Each device chooses the same event and a different Red/Blue robot slot (lead scouts one of six). Scout name or initials are entered locally. Choose a comfortable touch preset.
+2. Each device chooses the same event; Junction is Red 1, scout tablets choose Red 2, Red 3, Blue 1, Blue 2 or Blue 3 once. Duplicate claims are displayed and block completion. Scout name or initials are entered locally. Choose a comfortable touch preset.
 3. Lead loads/edits one form, saves it and imports/enters lineups; let all tablets receive the same form and match assignment before scouting. Avoid editing game forms during a match.
-4. Each scout selects the correct match, observes their assigned robot and saves the observation. Unknown is different from zero/No. Each copy can work offline and normal committed changes sync when connected.
+4. Junction activates a scheduled match. The first field entry on any tablet or the lead’s Start match button turns the border orange. Drafts are saved locally by event/match/station. Record every form field (explicit Not observed is different from blank, zero or No); submit. Only the Junction issues a receipt for the correct submitted report revisions. Its dashboard shows tablet, scout, team, connection and receipt status. After 6/6, all connected tablets turn green; the lead can advance. Corrections withdraw the prior report until resubmitted.
 5. Junction results shows six-slot coverage, team details and numeric averages grouped by form version. Verify actual six-team records before relying on results. More → Export CSV / Export backup for analysis; More → Export game form creates a reusable standalone template.
 6. If connection fails, save work, verify both app versions and recent Sync/Check, bring devices nearer and retry; capture diagnostics then restart both apps if needed. Same-record conflicts require explicit review, not silent overwrite.
 
@@ -29,7 +29,7 @@ See [Testing and setup](docs/TESTING.md), [Modular game forms](docs/FORM-TEMPLAT
 
 Download the signed APK from Releases. Android 9 (API 28) or later. With USB debugging on:
 
-    adb install -r ~/Downloads/JiggaScout-Lab-0.0.1-beta.3.apk
+    adb install -r ~/Downloads/JiggaScout-Lab-0.0.1-beta.4.apk
 
 Use the same Lab build on each tablet. It can coexist with Beta 2 and JiggaGrid. No automatic data migration or cross-app sync; export any previous records before changing devices. Backups contain names/initials, notes and scouting observations and are not encrypted.
 
@@ -46,7 +46,7 @@ No app npm dependencies. Use a private keystore and never commit credentials.
     export SCOUT_KEYSTORE_PASS=your-private-password
     SCOUT_LAB_BUILD=1 bash android/build.sh
 
-The build rejects attempts to package prerelease versions into production. A future non-prerelease source version builds without the Lab flag. Optional Playwright browser smoke uses local www assets served on 127.0.0.1:8766; no runtime network request is required.
+The build rejects attempts to package prerelease versions into production. A future non-prerelease source version builds without the Lab flag. Optional Playwright smoke uses six isolated browser contexts with local assets and simulated native transport; no runtime network request is required.
 
 ## License
 
