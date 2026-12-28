@@ -1,10 +1,11 @@
-# JiggaScout — 0.0.1 Lab Beta 8
+# JiggaScout — 0.0.1 Lab Beta 9
 
 Offline-first, adaptable FIRST Robotics Competition scouting by **Yale Jiggawattz, Team 6344**. Based on the native Android work in JiggaGrid and ultimately [PitBeacon](https://github.com/NateRodAlv/PitBeacon) by Nathan Rodriguez-Alvarado and contributors. **Independent of JiggaGrid**: separate data, APK, package, service UUID, and devices. No accounts, venue Wi-Fi, internet, cloud server or Google Play required.
 
-## Beta 8: delta-first, coordinated six-tablet scouting
+## Beta 9: adjustable idle dimming and delta-first scouting
 
-- **Lab versus production:** this pre-release installs as **JiggaScout Lab BETA**, package org.team6344.jiggascout.lab, with an obvious LAB badge. A future stable build uses org.team6344.jiggascout and a different Bluetooth service. Earlier Beta 2 installed in the original package and cannot sync with Beta 8. Update all existing Lab tablets together; existing records and Beta 7 receipts remain readable; pre-coordination observations without a confirmed receipt still do not count as submissions. All test tablets must use Beta 8; Beta 7 wire is incompatible, but installed Lab pairing, data and backups remain readable. No production release has been promoted yet.
+- **Lab versus production:** this pre-release installs as **JiggaScout Lab BETA**, package org.team6344.jiggascout.lab, with an obvious LAB badge. A future stable build uses org.team6344.jiggascout and a different Bluetooth service. Earlier Beta 2 installed in the original package and cannot sync with Beta 9. Update all existing Lab tablets together; existing records and Beta 7 receipts remain readable; pre-coordination observations without a confirmed receipt still do not count as submissions. Beta 8 and Beta 9 share identical wire protocol; Beta 7 wire is incompatible. Beta 9 uses a replacement Lab signing certificate, so Android cannot update the older installation in place. See the one-time reinstall procedure below. No production release has been promoted yet.
+- **Idle screen dimming:** More → Idle screen dimming, opt-in. Delay 15–600 seconds (default 60), reduction 10–80% (default 50). Screen stays awake, Bluetooth remains connected. The first complete touch restores brightness without triggering controls; keyboard, focus loss or background restore brightness. No device-wide brightness setting is changed.
 - **Persistent Bluetooth:** one Central Junction and up to five approved Scout Tablets. Each maintains an authenticated paired RFCOMM connection while foregrounded; saved changes wake the connection, Junction broadcasts new revisions, seven-second heartbeat and one-minute delta reconciliation. Fair serialized Junction merges, reconnect after 2, 4, 8 and then 15-second delays and manual conflict review; no repeated socket reconnect for normal idle checks.
 - **Junction app clock:** timestamps can follow the lead's clock while Android system clocks stay untouched. Stale samples display holdover. Set matching time zones before events.
 - **More usable tablet UI:** smaller branded header, compact native Sync / Sync Settings / More toolbar, 48/56/64 touch targets, numeric team entry, match-wide border: neutral before first entry/manual start, orange until own report is durably confirmed at the Junction; each scout turns green independently, Junction turns blue while waiting for remaining reports and green after all six. Unrelated remote saves do not remount the active scouting page.
@@ -31,7 +32,14 @@ See [Testing and setup](docs/TESTING.md), [Modular game forms](docs/FORM-TEMPLAT
 
 Download the signed APK from Releases. Android 9 (API 28) or later. With USB debugging on:
 
-    adb install -r ~/Downloads/JiggaScout-Lab-0.0.1-beta.8.apk
+**One-time signing-key change:** Export any useful scouting backups first and verify them. Android rejects an in-place upgrade signed by a different certificate. Uninstall only the old Lab package (this deletes its local report data, assignments, settings, and approved-peer list), then install Beta 9:
+
+    adb uninstall org.team6344.jiggascout.lab
+    adb install ~/Downloads/JiggaScout-Lab-0.0.1-beta.9.apk
+
+Configure the Junction and Scout roles again. Android system Bluetooth pairings may remain, but app-level peer approval must be re-established. If you need prior records, keep a verified export and restore deliberately; old assignment records reference old device IDs. For fictional test data a clean event is simplest. Future builds signed by this new certificate can use `adb install -r`.
+
+New Lab signing certificate SHA-256: `1924f2adfd282fdc92f53130cd25e80e01eec8637c961affad0c5be4652729a4`. The encrypted signing key is kept privately; no credentials or private keys are included in corresponding source.
 
 Use the same Lab build on each tablet. It can coexist with Beta 2 and JiggaGrid. No automatic data migration or cross-app sync; export any previous records before changing devices. Backups contain names/initials, notes and scouting observations and are not encrypted.
 
