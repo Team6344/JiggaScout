@@ -1,0 +1,121 @@
+{
+  "format": "jiggascout-form-v1",
+  "form": {
+    "name": "2026 REBUILT practice",
+    "fields": [
+      {
+        "id": "reb-auto-fuel",
+        "phase": "Auto",
+        "label": "Fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-auto-climb",
+        "phase": "Auto",
+        "label": "Tower level 1 reached",
+        "type": "boolean"
+      },
+      {
+        "id": "reb-shift-1",
+        "phase": "Teleop",
+        "label": "Shift 1 fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-shift-2",
+        "phase": "Teleop",
+        "label": "Shift 2 fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-shift-3",
+        "phase": "Teleop",
+        "label": "Shift 3 fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-shift-4",
+        "phase": "Teleop",
+        "label": "Shift 4 fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-transition",
+        "phase": "Teleop",
+        "label": "Transition fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-crossing",
+        "phase": "Teleop",
+        "label": "Obstacle crossing",
+        "type": "choice",
+        "options": [
+          "Bump",
+          "Trench",
+          "Both",
+          "None"
+        ]
+      },
+      {
+        "id": "reb-end-fuel",
+        "phase": "Endgame",
+        "label": "Endgame fuel scored (estimate)",
+        "type": "count"
+      },
+      {
+        "id": "reb-climb",
+        "phase": "Endgame",
+        "label": "Final tower level",
+        "type": "choice",
+        "options": [
+          "None",
+          "Level 1",
+          "Level 2",
+          "Level 3"
+        ]
+      },
+      {
+        "id": "reb-climb-attempt",
+        "phase": "Endgame",
+        "label": "Climb attempted",
+        "type": "boolean"
+      },
+      {
+        "id": "reb-defense",
+        "phase": "General",
+        "label": "Defense effectiveness",
+        "type": "choice",
+        "options": [
+          "Not played",
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      {
+        "id": "reb-reliability",
+        "phase": "General",
+        "label": "Robot reliability",
+        "type": "choice",
+        "options": [
+          "Reliable",
+          "Intermittent",
+          "Stopped"
+        ]
+      },
+      {
+        "id": "reb-pickup",
+        "phase": "General",
+        "label": "Primary intake source",
+        "type": "choice",
+        "options": [
+          "Floor",
+          "Human player",
+          "Mixed",
+          "Other"
+        ]
+      }
+    ]
+  }
+}

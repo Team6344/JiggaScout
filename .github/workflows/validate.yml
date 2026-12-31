@@ -1,0 +1,52 @@
+name: JiggaScout offline validation
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+    branches: [development, main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: node --test tests/model.test.js tests/event-reset.test.cjs tests/tba.test.cjs tests/statbotics.test.cjs tests/analytics.test.cjs tests/setup-wizard.test.cjs tests/legal.test.cjs
+      - run: bash android/test-sync-cadence.sh
+      - run: bash android/test-public-data-policy.sh
+      - name: Package identity guard
+        run: |
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)
+          if [[ "$version" == *-* ]]; then
+            if SCOUT_LAB_BUILD=0 bash android/build.sh > /tmp/scout-guard.log 2>&1; then
+              echo "Prerelease was allowed into production package"; exit 1
+            fi
+            grep -q "Refusing to install a prerelease into the production package" /tmp/scout-guard.log
+          else
+            if SCOUT_LAB_BUILD=1 bash android/build.sh > /tmp/scout-guard.log 2>&1; then
+              echo "Stable version was allowed in Lab"; exit 1
+            fi
+            grep -q "Lab requires an explicit prerelease version" /tmp/scout-guard.log
+          fi
+      - run: npm install --no-save --package-lock=false --prefix "$RUNNER_TEMP/scout-browser" playwright@1.56.1
+      - run: '"$RUNNER_TEMP/scout-browser/node_modules/.bin/playwright" install --with-deps chromium'
+      - name: Offline UI and merge smoke
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory www >/tmp/scout-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8766 >/dev/null && break; sleep 0.25; done
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/header.smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/ui.smoke.cjs
+
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/rebuilt.training.smoke.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/setup-wizard.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/settings.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/event-reset.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/tablet-reset.browser.cjs
+          NODE_PATH="$RUNNER_TEMP/scout-browser/node_modules" node tests/public-data.browser.cjs

@@ -1,0 +1,145 @@
+{
+  "format": "jiggascout-form-v1",
+  "form": {
+    "name": "2025 REEFSCAPE practice",
+    "fields": [
+      {
+        "id": "reef-auto-leave",
+        "phase": "Auto",
+        "label": "Left starting zone",
+        "type": "boolean"
+      },
+      {
+        "id": "reef-auto-coral-l1",
+        "phase": "Auto",
+        "label": "Coral L1 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-auto-coral-l2",
+        "phase": "Auto",
+        "label": "Coral L2 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-auto-coral-l3",
+        "phase": "Auto",
+        "label": "Coral L3 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-auto-coral-l4",
+        "phase": "Auto",
+        "label": "Coral L4 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-auto-processor",
+        "phase": "Auto",
+        "label": "Algae to processor",
+        "type": "count"
+      },
+      {
+        "id": "reef-auto-net",
+        "phase": "Auto",
+        "label": "Algae to net",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-coral-l1",
+        "phase": "Teleop",
+        "label": "Coral L1 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-coral-l2",
+        "phase": "Teleop",
+        "label": "Coral L2 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-coral-l3",
+        "phase": "Teleop",
+        "label": "Coral L3 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-coral-l4",
+        "phase": "Teleop",
+        "label": "Coral L4 scored",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-processor",
+        "phase": "Teleop",
+        "label": "Algae to processor",
+        "type": "count"
+      },
+      {
+        "id": "reef-tele-net",
+        "phase": "Teleop",
+        "label": "Algae to net",
+        "type": "count"
+      },
+      {
+        "id": "reef-removed",
+        "phase": "Teleop",
+        "label": "Algae removed from reef",
+        "type": "count"
+      },
+      {
+        "id": "reef-misses",
+        "phase": "Teleop",
+        "label": "Coral placement misses",
+        "type": "count"
+      },
+      {
+        "id": "reef-climb",
+        "phase": "Endgame",
+        "label": "Barge result",
+        "type": "choice",
+        "options": [
+          "None",
+          "Parked",
+          "Shallow cage",
+          "Deep cage"
+        ]
+      },
+      {
+        "id": "reef-defense",
+        "phase": "General",
+        "label": "Defense effectiveness",
+        "type": "choice",
+        "options": [
+          "Not played",
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      {
+        "id": "reef-reliability",
+        "phase": "General",
+        "label": "Robot reliability",
+        "type": "choice",
+        "options": [
+          "Reliable",
+          "Intermittent",
+          "Stopped"
+        ]
+      },
+      {
+        "id": "reef-pickup",
+        "phase": "General",
+        "label": "Primary intake source",
+        "type": "choice",
+        "options": [
+          "Floor",
+          "Human player",
+          "Mixed",
+          "Other"
+        ]
+      }
+    ]
+  }
+}
