@@ -1,0 +1,194 @@
+:root{color-scheme:dark;--bg:#101324;--surface:#181d32;--surface2:#232b46;--ink:#f3f5fa;--muted:#b8c3dd;--orange:#f47721;--navy:#1b1464;--line:#39445e;--green:#55dca0;--red:#ff8590;--blue:#8eb8ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.45}header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#1b1464,#181d32);border-bottom:3px solid var(--orange)}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.05;letter-spacing:-1px}h1 span{color:var(--orange)}h2{font-size:23px;margin-bottom:10px}h3{font-size:19px;margin:8px 0}header p,.muted,.eyebrow{color:var(--muted)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:5px}.badge{font-size:12px;color:#fff;background:#322f54;border:1px solid #6e6892;border-radius:6px;padding:8px;font-weight:700;white-space:nowrap}nav{display:flex;gap:8px;padding:12px 18px;position:sticky;top:0;background:var(--bg);z-index:2}button,input,select,textarea{font:inherit;border-radius:8px;color:var(--ink);min-height:48px}button{background:var(--surface2);border:1px solid var(--line);padding:10px 14px;font-weight:700;cursor:pointer;touch-action:manipulation}button:active,button.active{border-color:var(--orange);background:#373352}button.primary{background:var(--orange);border-color:var(--orange);color:#181324}button.danger{color:var(--red)}button:disabled{opacity:.5}nav button{flex:1}main{max-width:1220px;margin:auto;padding:0 18px 20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;padding:16px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}.field{background:#141a2e;border:1px solid var(--line);padding:12px;border-radius:8px;min-width:0}label{display:block;font-weight:650;color:var(--muted);margin:4px 0 6px}input,select,textarea{width:100%;background:#0d1122;border:1px solid #65718c;padding:10px;outline-offset:2px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--orange)}textarea{min-height:84px;resize:vertical}.counter{display:grid;grid-template-columns:60px 1fr 60px;gap:8px;align-items:center}.counter button{font-size:27px;min-height:58px}.count{font-size:28px;text-align:center;font-weight:800}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:13px;font-weight:700}.ok{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.warn{background:#392b26;border:1px solid #a66730;padding:12px;border-radius:8px;margin:10px 0}.saved{color:var(--green);font-weight:700}.phase{margin-top:18px;color:var(--orange);text-transform:uppercase;letter-spacing:.6px;font-size:14px;font-weight:800}.matchslots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.slot{padding:10px 5px;text-align:center;background:#141a2e;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:14px}.slot strong{display:block}.slot.done{border-color:var(--green)}.bar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.actions button{flex:1}.tiny{font-size:13px;color:var(--muted)}footer{padding:10px 18px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}footer button{font-size:13px}.listItem{border-top:1px solid var(--line);padding:10px 0}.metric{font-size:24px;font-weight:800}.entry{cursor:pointer}.entry:hover{border-color:var(--orange)}.hidden{display:none!important}body.keyboard header,body.keyboard nav{display:none}body.keyboard main{padding-top:10px}@media(max-width:600px){header{padding:12px}h1{font-size:30px}main{padding:0 10px 16px}nav{padding:8px 10px;gap:4px}nav button{font-size:14px;padding:8px 5px}.card{padding:12px}.matchslots{grid-template-columns:repeat(3,1fr)}.grid,.formgrid{grid-template-columns:1fr}.badge{font-size:10px}}
+
+.brand{display:flex;align-items:center;gap:16px;min-width:0}.team-logo{background:#fff;border-radius:8px;padding:8px;flex:0 0 auto;width:152px}.team-logo img{display:block;width:100%;height:auto;object-fit:contain}@media(max-width:600px){.brand{gap:9px}.team-logo{width:82px;padding:5px}.eyebrow{font-size:10px}header{gap:6px}header h1{font-size:26px}header p{font-size:12px}}@media(max-width:380px){header{flex-wrap:wrap}.badge{margin-left:91px}}
+
+:root{--touch:48px}:root[data-touch-size="large"]{--touch:56px}:root[data-touch-size="extra-large"]{--touch:64px}
+button,input,select,textarea{min-height:var(--touch)}.counter{grid-template-columns:minmax(var(--touch),60px) 1fr minmax(var(--touch),60px)}.counter button{min-height:max(58px,var(--touch))}
+header{padding:8px 16px;gap:8px}h1{font-size:28px}.brand{gap:10px}.team-logo{width:86px;padding:4px}.eyebrow{margin:0;font-size:10px}header p{font-size:12px}.header-info{display:flex;align-items:flex-end;flex-direction:column;gap:3px}.badge{background:#493153;border:1px solid #f47721;padding:5px 9px}.clock{font-size:11px;color:var(--muted)}nav{padding:7px 12px;gap:6px}main{padding-top:3px}
+body[data-observation="pending"]::after,body[data-observation="saved"]::after,body[data-observation="junction-waiting"]::after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;border:4px solid var(--orange)}body[data-observation="saved"]::after{border-color:var(--green)}body[data-observation="junction-waiting"]::after{border-color:var(--blue)}body.keyboard::after{display:none}
+@media(max-width:600px){header{padding:7px 10px}.brand{gap:7px}.team-logo{width:66px}header h1{font-size:24px}.header-info{min-width:0}.badge{font-size:10px;margin:0}.clock{font-size:10px}nav button{min-width:0;white-space:normal}.counter{grid-template-columns:var(--touch) minmax(0,1fr) var(--touch)}}
+.alliance{border-width:2px}.alliance-red{border-color:#ff8590;background:#342137}.alliance-blue{border-color:#8eb8ff;background:#192d4b}.station-team{font-size:22px}.field-state{font-size:12px;color:var(--muted)}.matchslots .slot{overflow-wrap:anywhere}.slot.done{background:#17372f}.matchslots{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:800px){.matchslots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Completion feedback stays distinct from the match-wide status border. */
+.observation-field{scroll-margin-top:90px;transition:background-color .12s,border-color .12s}
+.observation-field label{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.observation-field .field-state{white-space:nowrap;font-weight:800}
+.observation-field[data-field-status="recorded"]{background:#193c32;border-color:#55dca0}
+.observation-field[data-field-status="recorded"] .field-state{color:#a0f0c8}
+.observation-field[data-field-status="missing"]{background:#452730;border:2px solid #ff8590;padding:11px}
+.observation-field[data-field-status="missing"] .field-state{color:#ffbdc3}
+.field-validation{border-radius:8px;padding:8px 10px;margin:10px 0;font-weight:700}
+.field-validation[data-validation="missing"]{background:#452730;color:#ffbdc3;border:1px solid #ff8590}
+.field-validation[data-validation="ready"]{background:#193c32;color:#a0f0c8;border:1px solid #55dca0}
+.field-validation[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.observation-field{transition:none}}
+.slot.returned{background:#452730;border-color:#ff8590}
+.slot .review-button{width:100%;margin-top:5px;padding:5px 4px;font-size:12px;min-width:0}
+.returned-warning{background:#452730;border:2px solid #ff8590;color:#ffbdc3}
+#review-panel{scroll-margin-top:75px;border-color:var(--orange)}
+.team-summary{display:grid;margin-top:10px;gap:4px}
+.summary-row{display:grid;grid-template-columns:minmax(55px,.6fr) minmax(95px,1fr) minmax(90px,1.6fr);align-items:center;gap:6px;text-align:left;overflow-wrap:anywhere}
+.summary-row.header{padding:5px 14px;font-size:12px;color:var(--muted);font-weight:800}
+.summary-row small{font-size:12px;color:var(--muted)}
+
+.field-hint{margin:0 0 8px;overflow-wrap:anywhere}.batch-counter{margin-top:8px}.batch-counter button{flex:1 1 56px;min-width:0;padding:9px 6px}.observation-field .counter+.row{margin-top:6px}
+
+/* Unified native/web header: same compact suite layout as JiggaPlan. */
+header{padding:2px 8px;min-height:50px;gap:6px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+header .brand{gap:6px;flex:none}.team-logo{width:74px;padding:2px;border-radius:5px}
+header h1{font-size:24px;line-height:1.1;letter-spacing:-.5px;white-space:nowrap}
+header .eyebrow{font-size:10px;line-height:1.1}header p{display:none}
+.header-info{gap:1px;align-items:flex-start;min-width:0;flex:none}
+.header-info .badge{font-size:12px;padding:3px 6px;margin:0}
+.clock{font-size:11px;white-space:nowrap}
+.syncbar{display:flex;align-items:center;flex:1 1 375px;min-width:0;gap:6px;justify-content:flex-end}
+.syncbar[hidden]{display:none}
+.sync-status{flex:1 1 auto;min-width:104px;text-align:left;background:transparent;border-color:transparent;color:var(--muted);padding:3px 4px;font-size:13px;line-height:1.2;font-weight:500;overflow:hidden}
+.sync-status span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sync-actions{display:flex;gap:4px;align-items:center;flex:none}
+.sync-actions button{padding:4px 8px;min-height:var(--touch);font-size:14px;white-space:normal;min-width:0}
+@media(max-width:899px){.syncbar{flex-basis:100%}.sync-actions button{font-size:13px}}
+@media(max-width:550px){header{gap:4px}.team-logo{width:56px}header h1{font-size:22px}.header-info .badge{font-size:11px}.syncbar{flex-wrap:wrap;justify-content:space-between;gap:3px}.sync-status{flex:1 1 100%;min-height:var(--touch)}.sync-actions{width:100%;justify-content:space-between}.sync-actions button{flex:1 1 0;font-size:14px;padding:4px 6px}}
+
+/* Shared suite settings header; connection details remain touch-accessible. */
+.sync-actions button{background:#242b45;color:#eff2fa}.sync-actions button.primary{background:var(--orange);color:#181324}.sync-status{border-radius:8px}.syncbar .sync-actions{gap:4px}.sync-status span{line-height:1.25}#assigned-scouts{scroll-margin-top:70px}
+
+/* Styled settings, using the Grid fork's centered panel, raised heading,
+ * scrollable two-column section cards and narrow one-column arrangement. */
+.sc-settings-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,7,15,.72);display:flex;justify-content:center;align-items:center;padding:16px}
+.settingscontainer{width:min(820px,100%);max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 40px #0009;color:var(--ink)}
+.settings-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 20px;background:var(--surface2);border-bottom:1px solid var(--line);flex-shrink:0}
+.settings-title h2{font-size:1.1rem;font-weight:600;margin:0}.settings-status{padding:2px 14px;font-size:13px;color:var(--green);flex-shrink:0}.settings-status:empty{display:none}.settings-status[data-error=true]{color:var(--red)}
+.settings-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;overflow-y:auto;min-height:0;align-content:start}
+.settingsdiv{min-width:0;display:flex;flex-direction:column;gap:9px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px}
+.settings-section-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0;font-weight:650}
+.settings-subtitle{border-top:1px solid var(--line);padding-top:12px}
+.settings-description{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.settings-field{display:flex;align-items:center;justify-content:space-between;gap:10px}.settings-field label{flex:1;min-width:0;font-size:13px}
+.settings-field input:not([type=checkbox]),.settings-field select{width:48%;min-width:0;max-width:220px}.settings-field input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--orange)}
+.settingsdiv button{font-size:14px;min-height:var(--touch);text-align:left}.settingsdiv .actions{margin:0}.settingsdiv .actions button{text-align:center}.settings-peers{display:grid;gap:8px}.settings-peer{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;background:var(--surface)}.settings-peer button{margin-top:5px}.settings-details{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+.settings-confirm{border-top:1px solid var(--orange);background:var(--surface2);padding:12px 16px;font-size:14px}.settings-confirm .actions{margin-top:7px}
+@media(max-width:660px){.sc-settings-overlay{padding:8px}.settingscontainer{max-height:94dvh}.settings-content{grid-template-columns:1fr;padding:10px;gap:8px}.settingsdiv{padding:10px}.settings-title{padding:6px 10px}}
+/* Align compact wordmark and clock typography, logo tile and button spacing with Grid. */
+header{min-height:calc(var(--touch) + 4px);padding:2px 6px;gap:6px}
+header .team-logo{width:max(74px,var(--touch));height:var(--touch);display:grid;place-items:center;padding:2px;border-radius:6px}
+header .team-logo img{max-height:100%;object-fit:contain}
+header h1{font:800 clamp(18px,2.6vw,25px)/1.05 system-ui,sans-serif;letter-spacing:-.035em}
+header .eyebrow{font:800 9px/1.15 system-ui,sans-serif;letter-spacing:.025em}
+header .clock{font-size:15px;white-space:nowrap}
+header .header-info{align-items:center;flex-direction:row;gap:6px;flex-wrap:wrap}
+header .sync-actions{gap:2px}
+@media(max-width:550px){header .clock{font-size:12px}header .eyebrow{font-size:8px}header .header-info{gap:4px}header .team-logo{width:60px}}
+
+.settingscontainer{max-height:min(86vh,760px);max-height:min(86dvh,760px)}
+.settings-content{align-items:start}.settings-column{min-width:0;display:grid;gap:12px}
+@media(max-width:660px){.settingscontainer{max-height:94vh;max-height:94dvh}.settings-column{display:contents}.settingsdiv[data-settings-group=identity]{order:1}.settingsdiv[data-settings-group=connections]{order:2}.settingsdiv[data-settings-group=display]{order:3}.settingsdiv[data-settings-group=event]{order:4}.settingsdiv[data-settings-group=files]{order:5}.settingsdiv[data-settings-group=advanced]{order:6}.settingsdiv[data-settings-group=about]{order:7}.settingsdiv[data-settings-group=offline]{order:9}}
+
+
+/* Suite header matches JiggaGrid's compact native layout: stacked branding,
+   orange Lab badge, seconds clock, role and boxed connection state. */
+@font-face{font-family:SuiteRubik;src:url(rubik-latin-wght-normal.woff2) format("woff2");font-style:normal;font-weight:300 900;font-display:swap}
+header{min-height:70px;padding:2px 6px;gap:6px;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+header .brand{flex:1 1 160px;gap:6px}
+header .team-logo{width:74px;height:48px;flex:0 0 74px;padding:2px;border-radius:6px}
+header .team-logo img{max-height:100%;object-fit:contain}
+header h1{font:800 clamp(18px,2.6vw,25px)/1.05 system-ui,sans-serif;letter-spacing:-.035em}
+header .eyebrow{font:800 9px/1.15 system-ui,sans-serif;letter-spacing:.025em;white-space:nowrap}
+header .badge{display:inline-block;align-self:flex-start;margin:3px 0 0;padding:3px 7px;border-radius:4px;font:850 12px/1.1 SuiteRubik,system-ui,sans-serif;letter-spacing:.03em;white-space:nowrap;max-width:100%}
+header .badge.lab{background:#ffb24d;color:#251407;border:1px solid #ffce88}
+header .header-info{display:flex;flex-direction:row;align-items:center;gap:6px;flex:none;flex-wrap:nowrap}
+header .clock{font:500 15px/1.2 SuiteRubik,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap;color:#b8c3dd}
+header .suite-role{font:700 12px/1.2 SuiteRubik,system-ui,sans-serif;color:#f8a65a;white-space:nowrap}
+header .syncbar{flex:0 1 598px;min-width:0;gap:6px;justify-content:flex-end;font-family:SuiteRubik,system-ui,sans-serif}
+header .sync-status{min-width:0;flex:1 1 auto;font-size:12px;font-weight:400;line-height:1.25;text-align:left;white-space:normal;border:1px solid #39445e;background:#232b46;color:#b8c3dd;border-radius:8px;padding:4px 8px;min-height:var(--touch)}
+header .sync-actions{display:flex;gap:2px;align-items:center;flex:none}
+header .sync-actions button{padding:4px 8px;min-height:var(--touch);font-size:14px;white-space:normal;min-width:0;background:#242b45;color:#eff2fa;border:1px solid #39445e;border-radius:8px;font-weight:700}
+header .sync-actions button.primary{background:#f47721;color:#181324;border-color:#f47721}
+@media(max-width:899px){header .syncbar{flex:1 1 100%}header .sync-actions button{font-size:13px}}
+@media(max-width:550px){header .syncbar{flex-wrap:wrap;justify-content:space-between;gap:3px}header .sync-status{flex:1 1 100%}header .sync-actions{width:100%;justify-content:space-between}header .sync-actions button{flex:1 1 0;font-size:14px;padding:4px 6px}header .clock{font-size:13px}header .suite-role{font-size:10px}header .header-info{gap:4px}}
+/* Same original Grid Settings dimensions and typography, beneath the header. */
+.sc-settings-overlay{background:transparent;align-items:center;padding:0 16px 8px;padding-top:var(--settings-top,78px)}
+.settingscontainer{font-family:SuiteRubik,system-ui,sans-serif;color:var(--muted);max-height:min(calc(100vh - var(--settings-top,78px) - 8px),760px);max-height:min(calc(100dvh - var(--settings-top,78px) - 8px),760px)}
+.settings-title{padding:14px 20px;color:var(--ink)}
+.settings-title h2{font-size:1.1rem;font-weight:500}
+.settings-title button{min-width:80px;font-size:12px;font-weight:400;color:var(--muted);border-radius:6px}
+.settingsdiv{gap:10px}
+.settings-section-title{font-size:.75rem;font-weight:500}
+.settings-field label{font-size:.8rem;font-weight:400;text-align:left}
+.settings-field input:not([type=checkbox]),.settings-field select{font-size:14px;background:#1f263b;border:1px solid var(--line);border-radius:6px}
+.settings-description{font-size:14px;line-height:1.25}
+.settingsdiv button{font-size:12px;font-weight:400;text-align:center;border-radius:6px}
+.settingsdiv button.primary{background:var(--surface2);border-color:var(--line);color:var(--muted)}
+.settingsdiv button.primary:focus-visible{outline-color:var(--orange)}
+@media(max-width:660px){.sc-settings-overlay{padding-right:8px;padding-left:8px}.settings-title{padding:8px 10px}.settingscontainer{max-height:min(calc(100dvh - var(--settings-top,78px) - 8px),760px)}}
+body.keyboard .sc-settings-overlay{padding-top:8px}
+body.keyboard .settingscontainer{max-height:calc(100dvh - 16px)}
+
+/* Shared Settings controls: a 48/56/64dp-size switch matches Grid's touch target,
+   while peer approval cards and collapsible link details stay readable. */
+.settings-field input[type=checkbox]{appearance:none;position:relative;width:calc(var(--touch) + 12px);height:var(--touch);min-height:var(--touch);flex:0 0 auto;background:#465168;border:1px solid var(--line);border-radius:var(--touch);padding:0;cursor:pointer}
+.settings-field input[type=checkbox]::before{content:"";position:absolute;width:calc(var(--touch) - 8px);height:calc(var(--touch) - 8px);left:3px;top:3px;background:white;border-radius:50%}
+.settings-field input[type=checkbox]:checked{background:#af510b;border-color:#af510b}
+.settings-field input[type=checkbox]:checked::before{left:15px}
+.settings-peer strong,.settings-peer span{min-width:0;overflow-wrap:anywhere}
+.settingsdiv details{border-top:1px solid var(--line);padding-top:6px}
+.settingsdiv details summary{cursor:pointer;min-height:var(--touch);display:list-item;padding:10px 0;font-size:14px}
+.settings-detail-fields{display:grid;gap:10px;min-width:0}
+
+/* Suite public reference cards mirror the Grid source conventions. */
+.public-team-detail{display:flex;flex-direction:column;gap:7px;margin-top:10px;min-width:0}.public-source{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}.public-source.tba-public{border:1px solid #526a87;background:#1c3246}.public-source.epa-public{border:1px solid #6d5b9a;background:#27223d}.public-source .tiny{color:#eff2fa}.public-team-detail>button{width:100%}
+
+.settingscontainer :is(.application-reset,.role-reset){display:block;border:1px solid #4e3942;border-radius:8px;padding:10px}.settingscontainer :is(.application-reset,.role-reset) summary{cursor:pointer;min-height:var(--touch);align-content:center;color:#ff8590}.settingscontainer :is(.application-reset,.role-reset)[open]{display:flex;flex-direction:column;gap:8px}.settingscontainer .reset-warning{color:#ffc1a0}.settingscontainer .legal-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:16rem;overflow:auto}.settingscontainer .legal-detail h4{font-size:13px;margin:8px 0}.settingscontainer .legal-detail summary{cursor:pointer;min-height:var(--touch);align-content:center}
+
+.settingscontainer .settings-actions{display:flex;gap:8px;align-items:stretch}.settingscontainer .settings-actions button{flex:1 1 0}
+@media(max-width:700px){.settings-content{grid-template-columns:minmax(0,1fr)}.settings-column{display:contents}.settingsdiv[data-settings-group=identity]{order:1}.settingsdiv[data-settings-group=connections]{order:2}.settingsdiv[data-settings-group=display]{order:3}.settingsdiv[data-settings-group=event]{order:4}.settingsdiv[data-settings-group=files]{order:5}.settingsdiv[data-settings-group=advanced]{order:6}.settingsdiv[data-settings-group=about]{order:7}.settingsdiv[data-settings-group=offline]{order:9}}
+
+/* Explicit destructive disclosures retain the suite's red guard, separate from auto-save. */
+.event-reset{display:block;border:1px solid #4e3942;border-radius:8px;padding:10px;margin-top:10px}
+.event-reset summary{cursor:pointer;min-height:var(--touch);align-content:center;color:#ff8590;font-weight:700}
+.event-reset[open]{display:flex;flex-direction:column;gap:8px}
+.event-reset .reset-warning,.settings-confirm .reset-warning{color:#ffc1a0}
+.event-reset input{max-width:280px}
+.settingscontainer .settings-confirm .danger{color:#ff8590}
+
+.settings-autosave-hint{margin:0;padding:4px 14px;font-size:.8rem;flex-shrink:0}
+
+/* Compact one-button suite status; detailed diagnostics and stop are in Settings. */
+header .syncbar{flex:0 0 auto;justify-content:flex-end}
+header .sync-actions{flex:none;gap:4px}
+header .sync-actions button{padding:4px 12px;min-height:var(--touch);font-size:14px;white-space:nowrap;min-width:0}
+header .sync-actions #sync-now[data-tone="neutral"]{background:#242b45;border-color:#39445e;color:#eff2fa}
+header .sync-actions #sync-now[data-tone="green"]{background:#2e7d32;border-color:#2e7d32;color:#fff}
+header .sync-actions #sync-now[data-tone="blue"]{background:#2563eb;border-color:#2563eb;color:#fff}
+header .sync-actions #sync-now[data-tone="orange"]{background:#f47721;border-color:#f47721;color:#181324}
+header .sync-actions #sync-now[data-tone="red"]{background:#b91c1c;border-color:#b91c1c;color:#fff}
+@media(max-width:550px){header .syncbar{flex:1 1 100%;justify-content:flex-end}header .sync-actions{width:100%}header .sync-actions button{flex:1 1 0;font-size:14px;padding:4px 6px}}
+.offline-ready-list{list-style:none;margin:.3em 0;padding:0}
+.offline-ready-list li{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;color:var(--muted)}
+.offline-ready-list li::before{content:"!";color:#f47721;font-weight:700;min-width:15px}
+.offline-ready-list li[data-ok="true"]::before{content:"✓";color:#6ad58c}
+
+/* Shared first-run setup: use the established navy/orange card, large targets,
+   responsive layout and explicit readiness text rather than color alone. */
+.setup-wizard{width:min(100%,640px);max-width:640px;margin:12px auto;display:flex;flex-direction:column;gap:10px;background:#171c2e;border:1px solid #39445e;border-radius:12px;padding:18px}
+.setup-wizard .actions{flex-wrap:wrap}.setup-wizard input,.setup-wizard select{max-width:100%}
+.setup-wizard button{min-height:var(--touch)}.setup-wizard .field{min-width:0;overflow-wrap:anywhere}
+.setup-wizard .listItem{margin:0}
+.setup-wizard [data-wizard=finish]{background:#2e7d32;border-color:#2e7d32;color:#fff;font-weight:800}
+
+.setup-wizard>h2{color:#f47721;font-size:18px}
+.setup-wizard .bar h2{color:#eff2fa;font-size:22px;font-weight:800}
+.setup-wizard .eyebrow{font-size:11px;letter-spacing:.12em;color:#b8c3dd}
+.setup-wizard input,.setup-wizard select{background:#1f263b;border:1px solid #39445e;border-radius:8px;padding:10px 12px;color:#eff2fa}
+.setup-wizard .wizard-footer{display:flex;gap:8px}
+.setup-wizard .wizard-footer button{flex:1 1 0;font-size:15px;font-weight:500}
+.setup-wizard .wizard-footer .primary{background:#f47721;border-color:#f47721;color:#181324}
+.setup-wizard .wizard-footer button:not(.primary){background:#242b45;border-color:#39445e;color:#b8c3dd}
+@media(max-width:700px){.setup-wizard{width:100%;max-width:none}}
+
+/* Settings is intentionally distinct from match/activity panels. Shared JiggaSuite stable palette. */
+.settingscontainer{background:#232b46;border-color:#52617f}
+.settings-title{background:#27334f;border-color:#52617f}
+.settingsdiv{background:#1b2237;border-color:#52617f}
+.settings-title button{background:#1b2237;border-color:#52617f;color:var(--ink)}
+.settings-peer{background:#232b46;border-color:#52617f}
+.settings-confirm{background:#27334f}

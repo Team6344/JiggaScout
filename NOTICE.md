@@ -11,3 +11,17 @@ The matching corresponding source consists of this repository, including Java an
 
 ## Additional modifications (2026-12-27)
 Beta 3 adapts the JiggaGrid 2.0.0 persistent Bluetooth transport and app-clock mechanism independently for one Junction plus five Scout Tablets. Distinct Lab and future production package/service IDs, compact toolbar, touch profiles, modular editable historical practice templates, portable game form/schema and offline ordered schedule import, compact form dictionary for local/peer snapshots and automated tests were added by Team 6344. No code coupling or data exchange with JiggaGrid. Game names are descriptive references to FIRST games; practice measurements are independently authored, not official scoring.
+
+Beta 8 adds compact answered-field indices, validated content-digest snapshot deltas, bounded full-snapshot chunk transfer, actual application byte counters and capped reconnect delays. The original GPL-3.0-only attribution and source availability remain unchanged.
+
+Beta 9 adapts the JiggaGrid 2.1 Lab idle dimming policy and native activity controls, preserving the original GPL-3.0-only attribution.
+
+Beta 10 adds bounded Junction listening-socket recovery and diagnostics, with isolated incoming peer failure handling. GPL-3.0-only attribution retained.
+
+1.0 student-training candidate adds independently authored REBUILT observation fields, counter batch steps, historical lineup reference and original training instructions. It does not reproduce the game manual or official score records and does not imply FIRST endorsement.
+
+Private 1.0 candidate revision 10001 restores separate AUTO, transition, Shift 1–4 and endgame estimated fuel observations with batch controls. The existing combined and legacy templates remain selectable and historically saved schemas are unchanged.
+
+2026-12-29, Lab 1.1.0 Beta 1: integrates the local branding, clock and Bluetooth controls into one compact responsive header; adds JiggaPlan-style LAB launcher overlays adapted from Team 6344 artwork, preserves package/service isolation and extends header verification. Corrects a host-test counter sampling race without changing the underlying transport. GPL-3.0-only attribution retained.
+
+Rubik variable font (Latin subset): copyright its authors, licensed under the SIL Open Font License 1.1. See www/RUBIK-LICENSE.txt. Used locally in the suite header and Settings panel; no network font loading.

@@ -1,0 +1,147 @@
+{
+  "format": "jiggascout-form-v1",
+  "form": {
+    "name": "2026 REBUILT · Student training",
+    "fields": [
+      {
+        "id": "rb26-auto-fuel",
+        "phase": "Auto",
+        "label": "Active-hub fuel · estimated",
+        "type": "count",
+        "hint": "Only your robot's observed fuel entering its hub in the 20-second autonomous period. Use batches and mark Not observed if unsure.",
+        "quickSteps": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": "rb26-auto-leave",
+        "phase": "Auto",
+        "label": "Moved off starting line",
+        "type": "boolean",
+        "hint": "Capability observation only, not a scoring bonus."
+      },
+      {
+        "id": "rb26-auto-climb",
+        "phase": "Auto",
+        "label": "Observed tower level 1",
+        "type": "boolean",
+        "hint": "At autonomous end, robot appears lifted clear of carpet/base. Only level 1 earns AUTO tower points."
+      },
+      {
+        "id": "rb26-tele-fuel",
+        "phase": "Teleop",
+        "label": "Active-hub fuel · estimated (all TELEOP)",
+        "type": "count",
+        "hint": "Count your robot only in active-hub windows, including transition and final 30 seconds. Use +5/+10 estimates; don't double-count endgame.",
+        "quickSteps": [
+          5,
+          10
+        ]
+      },
+      {
+        "id": "rb26-cycles",
+        "phase": "Teleop",
+        "label": "Completed scoring runs",
+        "type": "count",
+        "hint": "One pickup/return to the hub and firing sequence = one run; tally each once."
+      },
+      {
+        "id": "rb26-feeding",
+        "phase": "Teleop",
+        "label": "Feeding during inactive hub",
+        "type": "choice",
+        "options": [
+          "None",
+          "Occasional",
+          "Frequent"
+        ],
+        "hint": "Observed passing/moving fuel toward partners rather than scoring in an inactive hub."
+      },
+      {
+        "id": "rb26-crossing",
+        "phase": "Teleop",
+        "label": "Obstacle crossing",
+        "type": "choice",
+        "options": [
+          "Bump",
+          "Trench",
+          "Both",
+          "Neither"
+        ],
+        "hint": "Choose observed ways the robot crossed between zones."
+      },
+      {
+        "id": "rb26-pickup",
+        "phase": "Teleop",
+        "label": "Main fuel pickup source",
+        "type": "choice",
+        "options": [
+          "Field floor",
+          "Depot",
+          "Human player",
+          "Mixed",
+          "None"
+        ],
+        "hint": "Choose the most common observed source; use Mixed when no clear primary source."
+      },
+      {
+        "id": "rb26-climb-attempt",
+        "phase": "Endgame",
+        "label": "Climb attempted",
+        "type": "boolean",
+        "hint": "Did the robot visibly attempt to climb during driver control?"
+      },
+      {
+        "id": "rb26-climb",
+        "phase": "Endgame",
+        "label": "Observed final tower level",
+        "type": "choice",
+        "options": [
+          "None",
+          "Level 1",
+          "Level 2",
+          "Level 3"
+        ],
+        "hint": "Estimate final position only: L1 clear of base/carpet; L2 bumpers above low rung; L3 above middle rung. Not an official ruling."
+      },
+      {
+        "id": "rb26-defense",
+        "phase": "General",
+        "label": "Defense effectiveness",
+        "type": "choice",
+        "options": [
+          "Not played",
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "hint": "Not played = no defense; Low = little delay; Medium = sometimes disruptive; High = repeatedly disruptive."
+      },
+      {
+        "id": "rb26-reliability",
+        "phase": "General",
+        "label": "Robot reliability",
+        "type": "choice",
+        "options": [
+          "Reliable",
+          "Intermittent",
+          "Stopped"
+        ],
+        "hint": "Reliable = operational throughout; intermittent = noticeable problems/recovery; stopped = unable to continue."
+      },
+      {
+        "id": "rb26-confidence",
+        "phase": "General",
+        "label": "Fuel estimate confidence",
+        "type": "choice",
+        "options": [
+          "Clear view",
+          "Approximate",
+          "Limited visibility"
+        ],
+        "hint": "Choose how well you could observe both fuel estimates; if either count is unreliable, use Not observed for that count."
+      }
+    ]
+  }
+}

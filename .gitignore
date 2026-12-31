@@ -1,0 +1,6 @@
+android/output/
+*.apk
+*.jks
+*.keystore
+*.idsig
+node_modules/

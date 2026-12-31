@@ -1,32 +1,64 @@
-# JiggaScout 1.0 · Mentor / Junction quick guide
-**Team 6344 | 2026 REBUILT replay training | Student replay training**
+# JiggaScout 2027.1.0 — Coach / Central Junction guide
 
-## Physical gate before students
-- Install the same signed **JiggaScout 1.0** production-package APK on participating tablets. Verify a physical smoke test for the intended training setup first. Keep Lab installed separately; Lab and production cannot sync and have separate data. Do not uninstall Lab. If an old 0.0.1 Beta 2 production-package installation conflicts with the new certificate, export useful records before any deliberate removal.
-- Use fictional practice records and initials/training aliases, not student personal details. Keep paper or local backup if Bluetooth is unreliable. Test 1 Junction + 1 Scout minimum for controlled training, and all six when available; competition use requires full physical rehearsal, live reliability evidence and event radio-rule clearance.
-- Restart both tablets first if a previously working connection suddenly fails. Keep JiggaScout foreground; if toggling Bluetooth leaves the app, return and tap Start Junction again.
+One Central Junction watches Red 1, five Scout tablets watch Red 2, Red 3, Blue 1, Blue 2, Blue 3. For reliable field use confirm rules/FTA and test the full physical network; the software has an offline workflow. The 2026 REBUILT template is for supervised historical training, not 2027 game rules.
 
-## Configure once
-1. In Android Bluetooth settings pair the lead tablet with the five scouting tablets. Open **JiggaScout**.
-2. Junction: **Sync Settings → Set up Central Junction Tablet**, approve only the participating paired Scouts, then **Start Junction**. Each Scout: **Sync Settings → Set up Scout Tablet**, select the Junction, Save, enable auto-sync for the training session.
-3. All tablets: **Event & forms** → same code, e.g. `2026 REBUILT PRACTICE` → initials/alias → assigned station. Junction owns Red 1; five Scouts choose Red 2, Red 3, Blue 1, Blue 2, Blue 3 once. No duplicates.
-4. On Junction, verify the auto-created **2026 REBUILT · Student training (by shift)** form with seven fuel counters (AUTO, transition, Shifts 1–4, endgame). Leave it for the drill. A simplified combined-TELEOP template remains selectable for separate practice events, but this shift-specific default is preferred for Monday. To customize later, choose/Edit a game template then **Save game form** before scouting; form revisions preserve prior reports.
-5. Put the supplied `JiggaScout-REBUILT-Belleville-Practice-Lineups.csv` on the Junction, then **Event & forms → Import schedule CSV/JSON**. Verify Q1, Q8, Q16. **Scout match → Activate match**. All devices follow the active assignment automatically.
-6. Optionally More → Idle screen dimming, choose delay and reduction; first tap wakes without activating a control.
+## 1. Prepare the tablets
 
-## Three replay drills
-Use real published station lineups, without preloading any robot-level results. Ask each student to watch one robot independently:
-- [Q1](https://frc-events.firstinspires.org/2026/MIBEL/qualifications/1): Red 9735, 7220, 4395; Blue 6618, 5067, 6344.
-- [Q8](https://frc-events.firstinspires.org/2026/MIBEL/qualifications/8): Red 6344, 4391, 6120; Blue 4395, 11505, 3098.
-- [Q16](https://frc-events.firstinspires.org/2026/MIBEL/qualifications/16): Red 6344, 5708, 7247; Blue 6120, 5053, 7220.
+- Export backups of useful records, install matching production 2027.1.0 on all tablets (use `adb install -r` over signed stable 1.0.0). Keep Lab separate. Android 9+; no Google account or Play Store required.
+- Pair each Scout with the Junction in Android Bluetooth settings. Do not pair Scouts to each other for app sync.
+- Use unique tablet names, short training aliases/initials and test records. Do not put private student data in shared notes or exports.
 
-Official pages are replay/reference starting points (video playback availability may vary). Observe blind first; afterwards use official alliance totals as a sanity check only. The official system scores active-hub fuel via sensors, includes boundary grace, and awards tower points using referee criteria; student observations are estimates, not per-robot official scores.
+## 2. Configure the Junction once
 
-## Run the station dashboard
-- The lead also scouts Red 1. Orange = work or receipt pending; Junction blue = its own report confirmed but others outstanding; green only when all six exact reports are confirmed.
-- Ask Scouts to submit, inspect **Review** and correct one intentionally returned training report with a written reason. Verify the Scout retains answers and the match waits until fresh receipt.
-- Normally advance only with 6/6. If fewer tablets are available, **Advance anyway** warns which slots are missing; never invent reports for missing tablets.
-- For link problems, tap the Bluetooth status row for listener status, last failure, and TX/RX counts. Stable 1.0.0 recovery retries the listener while enabled and foreground; if stopped intentionally or the app left foreground, restart Junction manually. Use fictional records to test disconnect/rejoin.
-- Export via **More → Export CSV** and **Export backup**. Open Junction results, compare confirmed robot observations by metric and form version, review returned reports and distinguish unobserved/zero. Do not distribute individual student details. Keep export private.
+1. Fresh install → **Setup wizard → Tablet identity**: choose **Central Junction**, name the tablet and allow Nearby devices when requested.
+2. **Event configuration**: choose the event and your team number, lead alias/initials; save. Verify the desired form and import the schedule through **Event & forms**. The form is pinned when a match is activated and prior versions remain intact. For a Jan 4 practice use the included [Belleville lineup](examples/JiggaScout-REBUILT-Belleville-Practice-Lineups.csv) and 2026 shift training form; for a new game customize the approved form.
+3. Start Junction after valid setup. In normal configured use it automatically starts/resumes in foreground unless deliberately stopped.
+4. On each Scout use the Setup wizard, select Scout, name it, allow Nearby devices and select the already paired Junction. The coach explicitly approves each device and assigns a unique station after the first durable exchange.
+5. Ready requires five current synchronized Scout assignments, not just Bluetooth pairing. Finish later is a training option; absent Scouts remain unconfirmed. Reopen the wizard under Settings if needed.
 
-References: [Team 6344 official 2026 event page](https://frc-events.firstinspires.org/2026/team/6344); [2026 final TU22 game manual, §6.4–6.5](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf); [official REBUILT game overview](https://www.firstinspires.org/hubfs/web/volunteer/frc/2026-rebuilt-game-overview.pdf?hsLang=en).
+![Tablet identity](media/v2027.1.0/01-tablet-identity.webp)
+![Event configuration](media/v2027.1.0/02-event-configuration.webp)
+![All 5 Scout devices ready](media/v2027.1.0/05-junction-ready.webp)
+
+On old configured production tablets the wizard need not force a fresh setup; the owning Junction establishes current configuration once. Verify the event, team, schedule, form and unique stations in Settings and Event & forms before activating a real match. On an event/station change, old drafts and submitted reports stay with their original context.
+
+## 3. Run matches and review
+
+- **Scout match → Activate match**. The Junction and Scouts should all display their assigned robot. A match does not start merely by importing a schedule.
+- Orange match border means pending. Blue Junction border means its own Red 1 report is confirmed but other stations are outstanding. Green Junction border means six exact report receipts. Scout green means that exact submission was received.
+- **Review** a station, enter a reason to return a report, and ask the Scout to resubmit corrected values. The confirmed count decreases until the new receipt. History and original form revisions remain intact.
+- Usually advance only at 6/6. **Advance anyway…** warns about missing stations; never invent their reports.
+- **Junction results**: inspect confirmed report counts, compare teams by metric/filter/form version, view match coverage in competition order, export backup and CSV. Not observed is excluded from numeric/boolean metrics; zero/No is observed.
+
+![Six confirmed reports](media/v2027.1.0/13-junction-six-confirmed.webp)
+![Review and return](media/v2027.1.0/16-review-return.webp)
+
+## 4. Optional public event information
+
+Only the owning Junction with the exact TBA event code can retrieve the public data. In **Event & forms → The Blue Alliance schedule** (or Settings → Event & public data), enter your TBA **read** key locally, explicitly fetch, review the preview and import new complete matches. No automatic match activation; existing lineups/reports are protected. In Junction results, explicitly refresh TBA ranking, results/OPR, Statbotics EPA or selected-team FRC Analytics. Separate timestamps and stale/error labels remain visible. Official alliance results are not individual scouting results. Your key is never broadcast or exported, and no scouting notes go to these services. Offline CSV/JSON and local observations are primary; public retrieval is optional.
+
+## 5. Transfer to JiggaGrid
+
+On owning Junction: **Junction results → Export to JiggaGrid** or **Settings → Files & backup → Export to JiggaGrid**. Review count and privacy warning, save JSON using Android's picker to a local USB drive or other authorized local file destination. On JiggaGrid Drive Team Junction import the file for the matching event. Repeat after later confirmed/corrected reports. A new snapshot replaces that event's prior scouting snapshot, including withdrawing a returned report until re-confirmed. No live Bluetooth between the applications. Notes are included; omit personal details. This file is not a backup or a match schedule.
+
+![Results and snapshot export](media/v2027.1.0/15-results-and-export.webp)
+
+## 6. Connectivity, display and recovery
+
+Settings is visually separate from the match screen. Tap **Close** to return; routine valid settings edits save automatically and connection changes require confirmation. Connections shows the X/5 count and actual last sync: green = all expected current, blue = actively syncing, orange = waiting/reconnecting, red = error. Tap the Junction count to open Connections; use explicit Stop only when intended. The clock label CJ indicates Junction time, CJ hold last-known time, Local device time.
+
+Start a **Connection test / log** in Settings → Connections for a practice session; stop it before CSV export. It logs received heartbeat/traffic, connection and sync duration/counters, not RSSI or report contents. Configured foreground Junctions auto-resume; deliberate Stop stays paused. If a working link suddenly fails, restart both tablets first, check Android Bluetooth and approval, return to the app, and verify the listener/current role. Full recovery precedes delta sync. No internet is required.
+
+New dimming settings: enabled, 60 seconds, 80% brightness drop. First touch wakes without triggering a control. Existing stored settings are retained.
+
+![Settings landscape](media/v2027.1.0/settings-wide.webp)
+
+## 7. Backups and destructive actions
+
+- **Files & backup → Export backup** and verify your file before deliberate removal/reset. App backup includes the saved journal; pending local drafts and local settings/keys are not a complete migratable image. Sync all Scouts and finish drafts before transferring installations.
+- **Connections → Approved tablets** revokes link access only. Use **Current event Scout assignments → Release station…** separately before assigning a replacement; historical reports remain.
+- **Event & forms → Match lineup → Clear matches only** requires CLEAR and refuses if saved observations exist. **Reset matches and observations…** requires RESET, affects only the selected event, and fences old offline reports. Before either action sync Scouts and back up.
+- **Connections → Connection recovery → Reset Bluetooth roles…** requires typing RESET, stops local connections/clears app mode, peer, approvals and status. Saved records, forms, drafts, app identity, TBA key, display settings and Android bonds remain. No other tablet is reset. Configure the new role and explicitly approve again. A different Junction cannot silently take ownership of an existing event.
+- **Advanced → Reset application…** requires RESET, deletes this package's local app data and closes it. Does not erase Android Bluetooth bonds, another tablet, the separate Lab app, or shared exports. Reopen/setup again. Never reset to troubleshoot unless the coach understands exactly what is being erased.
+
+[Physical acceptance checklist](TESTING.md) · [Student quick start](SCOUT.md) · [Visual workflow](SCREENSHOTS.md).

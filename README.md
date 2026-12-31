@@ -1,100 +1,90 @@
 <div align="center">
 
-<img src="docs/media/yale-jiggawattz.png" width="320" alt="Yale Jiggawattz — FRC Team 6344">
+<img src="docs/media/yale-jiggawattz.png" width="320" alt="Yale Jiggawattz • FRC Team 6344">
 
-# ⚡ JiggaScout
+# ⚡ JiggaScout 2027.1.0
 
 **One robot. One observer. One confirmed report.**
 
 Offline-first FRC match scouting, built by **Yale Jiggawattz · Team 6344**.
 
-[Download JiggaScout 1.0.0](https://github.com/Team6344/JiggaScout/releases/tag/v1.0.0) ·
-[Visual workflow](docs/SCREENSHOTS.md) ·
-[Scout guide](docs/SCOUT.md) ·
-[Junction guide](docs/MENTOR-JUNCTION.md) ·
-[Report a problem](https://github.com/Team6344/JiggaScout/issues)
+[Download JiggaScout](https://github.com/Team6344/JiggaScout/releases/tag/v2027.1.0) · [Visual workflow](docs/SCREENSHOTS.md) · [Scout guide](docs/SCOUT.md) · [Junction guide](docs/MENTOR-JUNCTION.md) · [Report an issue](https://github.com/Team6344/JiggaScout/issues)
 
 </div>
 
 ## First, credit where it's due
 
-JiggaScout builds on the native Android work in [JiggaGrid](https://github.com/Team6344/Jiggawattz-Pit-Command) and ultimately **[PitBeacon](https://github.com/NateRodAlv/PitBeacon)** by **[Nathan Rodriguez-Alvarado](https://github.com/NateRodAlv)** and contributors. Thank you, Nate, for sharing the original open-source foundation with the FRC community. JiggaScout is GPL-3.0-only.
+Thank you to **[Nathan Rodriguez-Alvarado](https://github.com/NateRodAlv)** and contributors for **[PitBeacon](https://github.com/NateRodAlv/PitBeacon)**, the original open-source Android foundation. JiggaScout builds on that work via [JiggaGrid](https://github.com/Team6344/Jiggawattz-Pit-Command). Maintained by Team 6344, GPL-3.0-only.
 
-**First stable 1.0.0 release for supervised student replay training.** The team mentor approved the tested shift-by-shift build on December 28, 2026 and later reported four hours of intermittent physical use without disconnecting. The target is a Jan 4, 2027 practice session using the completed 2026 REBUILT season. No 2027 game configuration is included. Competition readiness and physical six-tablet endurance still need separate validation.
+## Start here
 
-## See the stable app in action
+This calendar-version release includes the mentor-tested 1.1.0 Lab Beta 14 workflow and a visually distinct Settings panel. The included game examples teach **2026 REBUILT**; a 2027 game form is not included. A full six-tablet physical rehearsal and current event radio-rule confirmation are still necessary before competition.
 
-[**Visual workflow: Junction and Scout Tablets**](docs/SCREENSHOTS.md) — setup, form, required observations, submit, six-station receipt dashboard, return/correct/resubmit, team results, and next match.
-
-| Junction (mentor + Red 1 scout) | Scout Tablet |
+| Central Junction | Scout tablet |
 | :---: | :---: |
-| [![Junction match dashboard, all six reports received](docs/media/v1.0.0/13-junction-six-confirmed.webp)](docs/SCREENSHOTS.md#3-submit-and-confirm) | [![Scout observation with completed Auto fields](docs/media/v1.0.0/07-auto-recorded.webp)](docs/SCREENSHOTS.md#2-observe-the-assigned-robot) |
+| [![Junction setup readiness](docs/media/v2027.1.0/05-junction-ready.webp)](docs/SCREENSHOTS.md) | [![Scout assigned match](docs/media/v2027.1.0/07-scout-match-ready.webp)](docs/SCREENSHOTS.md) |
 
-These are actual **1.0.0 web-view UI captures** using a synthetic event and fictional observations. Bluetooth status is simulated; the Android native controls are not shown. The screenshots show the original stable header, not the later Lab interface.
+Actual bundled UI, with simulated Bluetooth and test observations; not live match results.
 
-## Get started
+1. Install the same signed production 2027.1.0 APK on all participating Android 9+ tablets. Keep Lab separately installed.
+2. Pair the Junction and Scout tablets in Android. Open JiggaScout. The **Setup wizard** guides tablet role/name, event and form, then connection readiness. The Junction is Red 1; pair and explicitly approve up to five Scouts.
+3. On Junction select event/team, game template or imported form, and import the match schedule (CSV/JSON or optional TBA). After the approved exchange the coach assigns each Scout a unique station.
+4. Scouts receive event, form, schedule and assigned station automatically. Do not manually recreate them. The wizard's Ready state requires durable confirmation; Junction completes when all five Scouts are ready. Finish later is available during training.
+5. Activate a match on Junction. Verify the displayed team number on every tablet. Use **Scout match** and record every required field, then submit. Junction can review/return and advance.
+6. Back up and review team/metric results in **Junction results**. Export confirmed JSON to JiggaGrid over USB or Android's document picker when needed.
 
-1. Install the [production 1.0.0 APK](https://github.com/Team6344/JiggaScout/releases/tag/v1.0.0) on each Android 9+ tablet. Keep Lab separate.
-2. Pair tablets in Android. In **Sync Settings**, configure one Central Junction, approve the participating Scouts and start the Junction; each Scout chooses the paired Junction and enables Auto sync for training.
-3. On each tablet open **Event & forms**, enter the same event code and a training alias. Junction owns Red 1. Assign Red 2, Red 3, Blue 1, Blue 2 and Blue 3 to the five Scouts.
-4. On Junction verify the default REBUILT shift-by-shift form, save any intended form customization before scouting, and import a CSV/JSON lineup schedule.
-5. On Junction open **Scout match → Activate match**. Each connected tablet follows its assigned robot automatically.
-6. Each Scout records every required field, submits and waits for the Junction's receipt. Junction can review, return for correction and advance to the next match.
+### Two different status systems
 
-| Match status | Meaning |
+| Where | Meaning |
 | --- | --- |
-| Neutral | Active match has not started. |
-| Orange | Observation work or receipt pending, including returned reports. |
-| Blue (Junction) | Junction's own report confirmed; one or more stations outstanding. |
-| Green | Scout's exact report accepted, or all six reports confirmed on Junction. |
+| Sync button · green | Current connected tablet(s) confirmed a durable sync; Junction green means all five expected Scouts connected and current. |
+| Sync button · blue / orange / red | Syncing / waiting or reconnecting / sync error or unavailable Bluetooth. Tap Junction count to open Connections. |
+| Match border · neutral / orange | Not started / observing or exact report receipt pending. |
+| Match border · blue (Junction) | Junction's own report confirmed; other stations outstanding. |
+| Match border · green | Scout's exact report confirmed, or all six exact reports confirmed at Junction. |
+| Form cards · green / red | Individual field recorded / required field missing after Submit attempt. |
 
-Within the form, green cards mean recorded and red cards mean missed required fields after a submission attempt. **Zero**, **No**, and **Not observed** are distinct.
+**Zero**, **No** and **Not observed** are distinct. No report is invented for an absent Scout.
 
-## Release features
+## What's included
 
-- One Central Junction (Red 1) plus five Scout Tablets, each watching one robot; paired Bluetooth Classic, offline locally durable records, no internet/Google Play/Wi-Fi needed.
-- New Junction events automatically receive a default **2026 REBUILT · Student training (by shift)** form with 18 approachable observations. Seven separate estimated active-hub fuel counters (AUTO, transition, Shifts 1–4, endgame) have ±1, ±5, ±10 controls. Observe zero, No, and Not observed distinctly; confidence, crossing, scoring runs, feeding, pickup, climb, defense and reliability help scouting without pretending to calculate official points.
-- Existing explicit and implicit historical forms are preserved, including the legacy shift-by-shift and simplified combined-TELEOP REBUILT practice templates, Generic and REEFSCAPE. Junction can customize labels, phases, field types, choices, guidance and batch controls. Saved records carry original form version.
-- Schedule JSON/CSV import, exact per-report Junction receipts, returned-report correction/resubmit, next-match progression, summaries by team/metric/form version, JSON backup and CSV exports.
-- Persistent, delta-first Bluetooth and full reconnect/manual recovery remain as in Beta 10, including 2/4/8/15-second listener retries and per-peer byte diagnostics. Idle screen dimming remains optional.
-- 27 model tests, 113 native assertions, two six-browser scenarios and five layouts passed. The mentor reported four hours of two-tablet use without disconnecting; full physical six-tablet validation, throughput/range and event radio-rule clearance remain pending before competition.
+- Managed Junction-authoritative setup wizard, unique station assignments and approved bonded tablets; reconnect and resume without entering event details on each Scout.
+- Bluetooth Classic persistent, delta-first sync and full recovery, 2/4/8/15-second retry intervals (attempt duration additional), connection test/log and CSV, auto-start/resume Junction and auto-sync by default for new Scouts. Explicit Stop and existing opt-outs persist.
+- Compact common JiggaSuite header and navy-blue-gray Settings panel; routine valid edits save on commit, confirmations for connection/approval changes, typed guards for resets. Dimming defaults enabled, 60 seconds, 80% reduction, screen awake; prior settings retained.
+- 18-field 2026 REBUILT training form, including seven separate fuel estimates (Auto, transition, Shifts 1–4, endgame) with batch controls. Modular forms and original pinned revisions preserve previous observations.
+- Match schedule import and chronological results, exact receipts, return/correct/resubmit, match advancement, form-version-specific metrics, CSV/JSON backup and role-specific export.
+- Optional TBA schedule preview/import, ranking/record/results/OPR, Statbotics mirror EPA, and FRC Analytics independent EPA with source/time/missing-data context. **No internet dependency for offline scouting.** Only deliberate Junction requests use fixed native HTTPS endpoints; key remains local and is sent to TBA only.
+- Manual one-way confirmed scouting snapshot to JiggaGrid via JSON file. No inter-Junction live Bluetooth transport, Wi-Fi hotspot, QR transfer or retired A/B mode.
+- Guarded clear/reset for event records and explicit station release/reassign; typed local Bluetooth role reset preserves records/drafts/forms and Android pairing; separate full app reset deletes only that local package's data.
 
-## Training materials
+## Learn and train
 
-- [Scout quick-start](docs/SCOUT.md) · [Mentor / Junction setup and operation](docs/MENTOR-JUNCTION.md) · [Visual workflow](docs/SCREENSHOTS.md)
+- [Printable student/coach quick guides (PDF)](https://github.com/Team6344/JiggaScout/releases/download/v2027.1.0/JiggaScout-2027.1.0-Quick-Guides.pdf)
+- [Student quick-start](docs/SCOUT.md) · [Mentor/Junction setup and operation](docs/MENTOR-JUNCTION.md) · [Visual workflow](docs/SCREENSHOTS.md) · [Physical acceptance checklist](docs/TESTING.md)
+- [Belleville Q1/Q8/Q16 practice lineup CSV](docs/examples/JiggaScout-REBUILT-Belleville-Practice-Lineups.csv), published 2026 station order; practice observations are not supplied.
+- [2026 REBUILT student-training form JSON](docs/examples/JiggaScout-REBUILT-2026-Student-Training-form.json) · [Form templates](docs/FORM-TEMPLATES.md) · [Grid snapshot format](docs/GRID-SNAPSHOT.md) · [Architecture](docs/ARCHITECTURE.md)
+- [Release notes](docs/RELEASE-2027.1.0.md) · [Wiki-ready page sources](docs/wiki/)
 
-- [Printable Scout and Mentor/Junction quick guides](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/JiggaScout-1.0-REBUILT-Shift-Training-Quick-Guides.pdf)
-- [Belleville Q1/Q8/Q16 lineup CSV](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/JiggaScout-REBUILT-Belleville-Practice-Lineups.csv). Official station order from [Team 6344's 2026 event page](https://frc-events.firstinspires.org/2026/team/6344); no fabricated match results or robot observation data.
-- [REBUILT reusable shift-by-shift student-training form](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/JiggaScout-REBUILT-2026-Shift-Student-Training-form.json)
-- [Exact corresponding source ZIP](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/JiggaScout-1.0.0-source.zip) contains the modular forms reference, acceptance checklist, architecture, source code, test suite and full licensing notices.
+The REBUILT practice form is independently authored; see [2026 final TU22 manual, §6.4–6.5](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf). Visual estimates are not official sensor/referee scores. For 2027 use the official released game rules and a reviewed custom form.
 
-The student form is independently authored and references the [2026 final TU22 game manual, §6.4–6.5](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf) and [official game overview](https://www.firstinspires.org/hubfs/web/volunteer/frc/2026-rebuilt-game-overview.pdf?hsLang=en). It deliberately avoids official point/RP calculations; visual robot estimates are not the official alliance sensor/referee score.
+## Install or upgrade
 
-## Install
+Production package `org.team6344.jiggascout`, versionCode 20270100, Android 9/API 28+. The previous 1.0.0 stable certificate is retained (SHA-256 `1924f2adfd282fdc92f53130cd25e80e01eec8637c961affad0c5be4652729a4`). Export a backup and use:
 
-The released build is version 1.0.0, versionCode 10001. Download the [signed APK](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/JiggaScout-1.0.0.apk) and [SHA-256 checksums](https://github.com/Team6344/JiggaScout/releases/download/v1.0.0/SHA256SUMS.txt). The production package is `org.team6344.jiggascout` (separate from `org.team6344.jiggascout.lab`). Both can be installed independently and neither can sync with the other. Start with fresh practice data; there is no automatic Lab migration. The app's default setup does not pre-fill student names or observations. Export any useful existing records first.
+    adb install -r JiggaScout-2027.1.0.apk
 
-    adb install JiggaScout-1.0.0.apk
+Update every production tablet together. Older versions do not understand the authoritative setup configuration journal record. Do not mix old and new versions on a live scouting network. A prior production install signed by the earlier lost key may reject an update; **do not uninstall** until useful data has been exported and verified. Existing 1.0.0 release users have the compatible certificate.
 
-If an old production-package 0.0.1 Beta 2 installation used the lost prior key, Android may reject installation. **Do not uninstall Lab.** Export and verify any useful data before a deliberate removal of the old production app; that removal deletes its local data/settings. A Beta 9/10 Lab installation can remain alongside 1.0. Future compatible production updates can use `adb install -r`.
-
-Signing certificate SHA-256 `1924f2adfd282fdc92f53130cd25e80e01eec8637c961affad0c5be4652729a4` (the backed-up Beta 9/10 Scout identity). No private key or password in source/releases.
+The separately installed Lab uses `org.team6344.jiggascout.lab`, a distinct Bluetooth service and independent storage; neither can sync with the other. No automatic Lab-to-production migration. Archive useful Lab records as backup/CSV files; begin production with a new practice event. A backup is not a transfer of Junction authority and should not be restored to create a new owning Junction. Do not delete Lab until backups and stable verification are complete.
 
 ## Build and validate
 
-Android 9/API 28 minimum, SDK platform 36 and build-tools 36.0.0, Node 18+, JDK 17+ or ECJ. No app npm dependencies, no runtime network requests.
+Exact source in the [release source ZIP](https://github.com/Team6344/JiggaScout/releases/download/v2027.1.0/JiggaScout-2027.1.0-source.zip). Android SDK 36/build-tools 36.0.0, JDK 17+ or ECJ; Node 18+ for tests. No application npm dependencies or mandatory network requests.
 
-    node --test tests/model.test.js
+    node --test tests/model.test.js tests/event-reset.test.cjs tests/tba.test.cjs tests/statbotics.test.cjs tests/analytics.test.cjs tests/setup-wizard.test.cjs tests/legal.test.cjs
     bash android/test-sync-cadence.sh
+    bash android/test-public-data-policy.sh
 
-Run optional six-browser suites with Playwright installed in a test-only directory: `node tests/ui.smoke.cjs`, `node tests/rebuilt.training.smoke.cjs`.
+Set `ANDROID_JAR`, `BUILD_TOOLS`, `SCOUT_KEYSTORE`, `SCOUT_KEYSTORE_PASS` and run `bash android/build.sh`. Signing secrets remain private. The build guard requires explicit prerelease versions for Lab packages and stable versions for production. See the physical checklist; automated tests are not an over-the-air acceptance claim.
 
-Set `ANDROID_JAR`, `BUILD_TOOLS`, `SCOUT_KEYSTORE`, `SCOUT_KEYSTORE_PASS` in the build environment; keep signing secrets private. `SCOUT_LAB_BUILD=0 bash android/build.sh` creates the production-package APK. The stable-version build guard rejects packaging it as Lab. The 1.0.0 release promotes the exact tested APK and corresponding source archive without a rebuild; filenames alone were changed. The original source archive preserves the candidate-era documentation and build bytes for reproducibility. Follow its physical acceptance checks before wider competition use.
-
-## Development and license
-
-Stable and Lab are separate Android packages and version lines; do not mix them in a scouting session. The [development branch](https://github.com/Team6344/JiggaScout/tree/development) follows Lab; [releases](https://github.com/Team6344/JiggaScout/releases) distinguishes stable production release from prereleases. This landing-page documentation does not change the original 1.0.0 APK or source ZIP.
-
-See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). FIRST trademarks identify historical games; no official endorsement implied.
-
-Companion tools: [JiggaGrid](https://github.com/Team6344/Jiggawattz-Pit-Command) (pit coordination) and [JiggaPlan](https://github.com/Team6344/JiggaPlan) (local season planning).
+[LICENSE](LICENSE) · [NOTICE](NOTICE.md). FIRST trademarks identify historical games; no official endorsement implied.
