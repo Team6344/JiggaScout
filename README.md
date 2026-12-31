@@ -16,6 +16,10 @@ Offline-first FRC match scouting, built by **Yale Jiggawattz · Team 6344**.
 
 Thank you to **[Nathan Rodriguez-Alvarado](https://github.com/NateRodAlv)** and contributors for **[PitBeacon](https://github.com/NateRodAlv/PitBeacon)**, the original open-source Android foundation. JiggaScout builds on that work via [JiggaGrid](https://github.com/Team6344/Jiggawattz-Pit-Command). Maintained by Team 6344, GPL-3.0-only.
 
+## AI-assisted development disclaimer
+
+JiggaSuite is directed by Yale Jiggawattz (FRC Team 6344). AI-assisted tools, including ChatGPT, have been used to help develop, review, test and document portions of the software. Team 6344 sets the requirements and approves releases. AI-assisted output and automated tests do not guarantee correctness; teams should independently review and test the software before use and follow current FIRST rules and school/team requirements. This disclosure concerns development, not runtime AI use. Refer to each project's documentation for its actual data handling and network behavior.
+
 ## Start here
 
 This calendar-version release includes the mentor-tested 1.1.0 Lab Beta 14 workflow and a visually distinct Settings panel. The included game examples teach **2026 REBUILT**; a 2027 game form is not included. A full six-tablet physical rehearsal and current event radio-rule confirmation are still necessary before competition.
